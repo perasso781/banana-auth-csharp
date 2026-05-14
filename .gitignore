@@ -1,0 +1,49 @@
+# ===============================================
+# .gitignore - Banana Auth API (C# / .NET)
+# Protege segredos e arquivos gerados automaticamente
+# ===============================================
+
+# Arquivos sensíveis - NUNCA commitar
+.env
+.env.local
+.env.*.local
+appsettings.Development.json
+appsettings.Production.json
+*.pfx
+*.key
+*.pem
+
+# Build outputs do .NET
+bin/
+obj/
+out/
+[Bb]in/
+[Oo]bj/
+
+# Visual Studio / Rider
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+
+# Claude Code
+.claude/
+
+# Logs
+*.log
+logs/
+
+# Banco de dados local (se houver)
+*.db
+*.sqlite
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Backups
+*.bak
+*.swp
+*~

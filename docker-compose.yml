@@ -1,0 +1,27 @@
+# ===============================================
+# docker-compose.yml - Banana Auth API
+# Sobe o banco PostgreSQL local para desenvolvimento
+# ===============================================
+
+services:
+  postgres-auth:
+    image: postgres:16-alpine
+    container_name: banana-postgres-auth
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-banana_auth_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-senha_local_dev}
+      POSTGRES_DB: ${POSTGRES_DB:-banana_auth}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - banana_auth_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-banana_auth_user}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  banana_auth_data:
+    name: banana_auth_data
